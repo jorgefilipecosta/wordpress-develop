@@ -115,7 +115,7 @@ final class WP_Abilities_Media {
 			'core/media-query',
 			array(
 				'label'               => __( 'Query Media' ),
-				'description'         => __( 'Retrieves a paginated list of the media attachments the current user can read, filtered by any of IDs, slugs, status, media type, MIME type, parent content item, and author. Requires an authenticated user. Filters are exact-match only; the ability does not perform full-text search.' ),
+				'description'         => __( 'Retrieves a paginated list of the media attachments the current user can read, filtered by any of IDs, slugs, status, media type, MIME type, the content item they are attached to, and author. Requires an authenticated user. Filters are exact-match only; the ability does not perform full-text search.' ),
 				'category'            => self::CATEGORY,
 				'input_schema'        => $this->get_query_input_schema( $fields_schema ),
 				'output_schema'       => array(
