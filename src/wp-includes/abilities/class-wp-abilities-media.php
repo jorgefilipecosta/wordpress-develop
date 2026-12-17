@@ -194,16 +194,12 @@ final class WP_Abilities_Media {
 	private function can_query_statuses( $input ): bool {
 		$where = rest_sanitize_object( rest_sanitize_object( $input )['where'] ?? null );
 
-		foreach ( (array) ( $where['status'] ?? array() ) as $status ) {
-			$can_use_status = 'inherit' === $status
+		return array_all(
+			(array) ( $where['status'] ?? array() ),
+			fn( $status ): bool => 'inherit' === $status
 				|| ( 'private' === $status && $this->current_user_can_for_attachments( 'read_private_posts' ) )
-				|| $this->current_user_can_for_attachments( 'edit_posts' );
-			if ( ! $can_use_status ) {
-				return false;
-			}
-		}
-
-		return true;
+				|| $this->current_user_can_for_attachments( 'edit_posts' )
+		);
 	}
 
 	/**
