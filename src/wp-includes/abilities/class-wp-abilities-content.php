@@ -1163,7 +1163,7 @@ final class WP_Abilities_Content {
 		if ( EMPTY_TRASH_DAYS <= 0 ) {
 			return new WP_Error(
 				'content_trash_not_supported',
-				__( 'The item does not support trashing. Set `permanent` to true to delete it.' ),
+				__( 'The Trash is disabled on this site. Set `permanent` to true to delete the item.' ),
 				array( 'status' => 501 )
 			);
 		}

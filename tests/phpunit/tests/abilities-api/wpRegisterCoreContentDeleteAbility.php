@@ -255,7 +255,7 @@ class Tests_Abilities_API_WpRegisterCoreContentDeleteAbility extends WP_Abilitie
 		$result = $this->run_ability_that_writes_nothing( $this->delete_input( $post_id ), $post_id, 'A post without a Trash should be left as it was.' );
 
 		$this->assert_error( $result, 'content_trash_not_supported', 501, 'Trashing a post without a Trash' );
-		$this->assertSame( 'The item does not support trashing. Set `permanent` to true to delete it.', $result->get_error_message(), 'The message should ask for a permanent delete.' );
+		$this->assertSame( 'The Trash is disabled on this site. Set `permanent` to true to delete the item.', $result->get_error_message(), 'The message should ask for a permanent delete.' );
 
 		$this->assert_deleted( $this->run_ability( $this->delete_input( $post_id, true ) ), $post_id, 'Deleting a post without a Trash permanently' );
 	}
